@@ -16,7 +16,8 @@ export function Navbar() {
           href="/"
           className="font-mono text-sm font-semibold tracking-wider text-primary-light"
         >
-          kaueburgel<span className="text-foreground">.dev</span>
+          devkaueburgel
+          <span className="text-foreground">.vercel.app</span>
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">

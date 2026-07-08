@@ -34,7 +34,9 @@ export const metadata: Metadata = {
     description: profile.subtitle,
     type: "website",
     locale: "pt_BR",
+    url: profile.siteUrl,
   },
+  metadataBase: new URL(profile.siteUrl),
 };
 
 export default function RootLayout({

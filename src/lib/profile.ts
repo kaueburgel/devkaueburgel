@@ -1,4 +1,6 @@
 export const profile = {
+  site: "devkaueburgel.vercel.app",
+  siteUrl: "https://devkaueburgel.vercel.app",
   name: "Kauê Bürgel da Silva",
   title: "Arquiteto de Hiperautomação",
   subtitle:
@@ -7,6 +9,7 @@ export const profile = {
   location: "Araranguá, SC — Brasil",
   email: "kaueburgel@outlook.com",
   phone: "(48) 9 9979-5919",
+  whatsapp: "https://wa.me/5548999795919",
   linkedin: "https://www.linkedin.com/in/kaueburgel",
   github: "https://github.com/kaueburgel",
   company: "Sicredi Sul SC",

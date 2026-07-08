@@ -29,6 +29,11 @@ export const metadata: Metadata = {
     "Hiperautomação",
   ],
   authors: [{ name: profile.name }],
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     title: `${profile.name} | ${profile.title}`,
     description: profile.subtitle,

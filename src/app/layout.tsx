@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { profile } from "@/lib/profile";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: `${profile.name} | ${profile.title}`,
+  description: profile.bio,
+  keywords: [
+    "RPA",
+    "UiPath",
+    "Power Automate",
+    "Python",
+    "Automação",
+    "IA",
+    "BPMN",
+    "Hiperautomação",
+  ],
+  authors: [{ name: profile.name }],
+  openGraph: {
+    title: `${profile.name} | ${profile.title}`,
+    description: profile.subtitle,
+    type: "website",
+    locale: "pt_BR",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR" className="dark">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <div className="relative min-h-screen">
+          <div className="pointer-events-none fixed inset-0 grid-bg opacity-30" />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}

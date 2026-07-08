@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { profile } from "@/lib/profile";
+
+const navLinks = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#stacks", label: "Stacks" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#contato", label: "Contato" },
+];
+
+export function Navbar() {
+  return (
+    <header className="fixed top-0 z-50 w-full border-b border-border/60 glass">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <Link
+          href="/"
+          className="font-mono text-sm font-semibold tracking-wider text-primary-light"
+        >
+          kaueburgel<span className="text-foreground">.dev</span>
+        </Link>
+
+        <ul className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="text-sm text-muted transition-colors hover:text-primary-light"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-3">
+          <Link
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full border border-border px-4 py-2 text-sm text-muted transition-all hover:border-primary/50 hover:text-foreground sm:inline-flex"
+          >
+            GitHub
+          </Link>
+          <Link
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition-all hover:bg-primary-light hover:shadow-[0_0_24px_rgba(59,130,246,0.4)]"
+          >
+            LinkedIn
+          </Link>
+        </div>
+      </nav>
+    </header>
+  );
+}

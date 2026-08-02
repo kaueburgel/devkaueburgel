@@ -40,8 +40,8 @@ export function About() {
             </div>
           </div>
 
-          <div className="space-y-8">
-            <div className="space-y-6 rounded-2xl border border-border bg-surface p-8">
+          <div className="space-y-6">
+            <div className="space-y-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
               <p className="text-slate-300 leading-relaxed">
                 {isEnglish ? "I work as " : "Atuo como "}
                 <strong className="text-foreground">
@@ -49,10 +49,10 @@ export function About() {
                 </strong>{" "}
                 {isEnglish ? " at " : " no "}
                 <strong className="text-primary-light">Sicredi Sul SC</strong>,
-                {isEnglish ? " designing end-to-end enterprise solutions — from business discovery and process mapping to architecture, Python development, REST API integrations, SQL, and production evolution." : " projetando soluções corporativas de ponta a ponta — do entendimento do negócio e mapeamento de processos à arquitetura, desenvolvimento em Python, integrações por APIs REST, SQL e evolução em produção."}
+                {isEnglish ? " designing enterprise solutions with Python, REST APIs, SQL and applied AI." : " projetando soluções corporativas com Python, APIs REST, SQL e IA aplicada."}
               </p>
               <p className="text-slate-300 leading-relaxed">
-                {isEnglish ? "My work combines analytical thinking and business insight: I investigate root causes, anticipate exceptions, risks and dependencies, and turn those scenarios into more reliable solutions. Automation is part of my background; the focus is software engineering applied to integrations, data and artificial intelligence." : "Meu trabalho combina raciocínio analítico e visão de negócio: investigo causas, antecipo exceções, riscos e dependências e transformo esses cenários em soluções mais confiáveis. Automação é parte da trajetória; o foco é engenharia de software aplicada a integrações, dados e inteligência artificial."}
+                {isEnglish ? "I connect business context, process mapping and engineering to build reliable systems that account for risks, dependencies and real-world exceptions." : "Conecto contexto de negócio, mapeamento de processos e engenharia para construir sistemas confiáveis, considerando riscos, dependências e exceções reais."}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">

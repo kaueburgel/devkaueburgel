@@ -14,7 +14,7 @@ export const profile = {
   github: "https://github.com/kaueburgel",
   company: "Sicredi Sul SC",
   role: "Assessor de Desenvolvimento de Sistemas",
-  experienceYears: "5 anos",
+  experienceYears: "10+ anos",
 } as const;
 
 export const stacks = [

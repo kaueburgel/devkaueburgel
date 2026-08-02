@@ -2,19 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { highlights, profile } from "@/lib/profile";
+import { profile } from "@/lib/profile";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export function Hero() {
   const { language } = useLanguage();
   const isEnglish = language === "en";
+  const proofPoints = isEnglish
+    ? [
+        { value: "10+", label: "years in technology" },
+        { value: "Sicredi", label: "enterprise experience" },
+        { value: "+R$ 1m/year", label: "operational efficiency" },
+      ]
+    : [
+        { value: "10+", label: "anos em tecnologia" },
+        { value: "Sicredi", label: "experiência corporativa" },
+        { value: "+R$ 1 mi/ano", label: "em eficiência operacional" },
+      ];
+
   return (
-    <section className="relative min-h-screen overflow-hidden pt-28 pb-20">
+    <section className="relative overflow-hidden pt-28 pb-20 lg:min-h-screen lg:py-32">
       <div className="glow-orb animate-pulse-glow -left-32 top-20 h-96 w-96 bg-primary/20" />
       <div className="glow-orb -right-20 bottom-20 h-80 w-80 bg-primary-glow/25" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1fr_1fr] lg:gap-10">
-        <div className="order-2 space-y-8 lg:order-1">
+        <div className="order-1 space-y-6 lg:space-y-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wide text-primary-light uppercase">
             <span className="h-2 w-2 rounded-full bg-primary-light animate-pulse" />
             {isEnglish ? "Open to Software & AI Engineering opportunities" : "Aberto a oportunidades em Software & AI Engineering"}
@@ -32,21 +44,20 @@ export function Hero() {
             </p>
           </div>
 
-          <p className="max-w-2xl text-base text-slate-300 leading-relaxed">
-            {isEnglish ? "Around 5 years developing enterprise automation, system integration, data and artificial intelligence solutions — from business discovery to production evolution." : profile.bio}
-          </p>
-
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {highlights.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 rounded-xl border border-border/80 bg-surface/60 px-4 py-3 text-sm text-slate-300"
-              >
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-light" />
-                {isEnglish ? ["Python, REST APIs, SQL, Git & Docker", "AI, OCR & intelligent automation", "System integration & data solutions", "Architecture, BPMN & process analysis"][highlights.indexOf(item)] : item}
-              </li>
+          <div className="grid gap-3 sm:grid-cols-3" aria-label={isEnglish ? "Career highlights" : "Destaques de carreira"}>
+            {proofPoints.map((point) => (
+              <div key={point.value} className="rounded-xl border border-primary/20 bg-surface/80 px-4 py-3">
+                <p className="text-lg font-bold text-primary-light">{point.value}</p>
+                <p className="mt-0.5 text-xs leading-snug text-slate-300">{point.label}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            {isEnglish
+              ? "Enterprise solutions with React, TypeScript, Python, REST APIs and applied AI — from business discovery to production evolution."
+              : "Soluções corporativas com React, TypeScript, Python, APIs REST e IA aplicada — do entendimento do negócio à evolução em produção."}
+          </p>
 
           <div className="flex flex-wrap gap-4">
             <Link
@@ -64,7 +75,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="order-1 lg:order-2">
+        <div className="order-2 lg:order-2">
           <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
             <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-primary/30 via-primary/5 to-transparent blur-3xl" />
 
@@ -82,11 +93,11 @@ export function Hero() {
             </div>
 
             <div className="absolute -bottom-4 -left-4 z-10 animate-float rounded-2xl border border-border glass px-4 py-3 text-center shadow-xl sm:-left-6">
-              <p className="text-xs text-muted">{isEnglish ? "Experience" : "Experiência"}</p>
+              <p className="text-xs text-muted">{isEnglish ? "Technology career" : "Carreira em tecnologia"}</p>
               <p className="text-2xl font-bold text-primary-light">
                 {profile.experienceYears}
               </p>
-              <p className="text-xs text-slate-400">{isEnglish ? "in technology" : "anos em tecnologia"}</p>
+              <p className="text-xs text-slate-400">{isEnglish ? "years of experience" : "anos de experiência"}</p>
             </div>
 
             <div className="absolute -top-4 -right-4 z-10 max-w-[190px] animate-float rounded-2xl border border-border glass px-4 py-3 text-center shadow-xl [animation-delay:1s] sm:-right-6">

@@ -18,7 +18,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
   return (
     <LanguageProvider initialLanguage={language}>
       <Navbar />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <About />
         <Impact />

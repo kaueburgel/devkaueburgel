@@ -25,10 +25,10 @@ export function Projects({ repos }: { repos: GitHubRepo[] }) {
               {isEnglish ? "Portfolio" : "Portfólio"}
             </p>
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-              {isEnglish ? "GitHub projects" : "Projetos no GitHub"}
+              {isEnglish ? "Selected projects" : "Projetos selecionados"}
             </h2>
             <p className="mt-4 max-w-xl text-muted">
-              {isEnglish ? "Repositories automatically updated through the GitHub API — automation, data analysis and web applications." : "Repositórios atualizados automaticamente via API do GitHub — automações, análise de dados e aplicações web."}
+              {isEnglish ? "React, TypeScript, Python and applied AI — with source code and technical context on GitHub." : "React, TypeScript, Python e IA aplicada — com código e contexto técnico no GitHub."}
             </p>
           </div>
           <Link
@@ -94,6 +94,7 @@ export function Projects({ repos }: { repos: GitHubRepo[] }) {
                 href={repo.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${isEnglish ? "View repository" : "Ver repositório"}: ${repo.name}`}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary-light transition-colors hover:text-foreground"
               >
                 {isEnglish ? "View repository" : "Ver repositório"}

@@ -11,10 +11,10 @@ export function Navbar() {
     : [{ href: "#sobre", label: "Sobre" }, { href: "#impacto", label: "Impacto" }, { href: "#experiencia", label: "Experiência" }, { href: "#stacks", label: "Stacks" }, { href: "#projetos", label: "Projetos" }, { href: "#contato", label: "Contato" }];
   return (
     <header className="fixed top-0 z-50 w-full border-b border-border/60 glass">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4" aria-label={language === "en" ? "Main navigation" : "Navegação principal"}>
         <Link
           href="/"
-          className="font-mono text-sm font-semibold tracking-wider text-primary-light"
+          className="max-w-[160px] truncate font-mono text-xs font-semibold tracking-wider text-primary-light sm:max-w-none sm:text-sm"
         >
           devkaueburgel
           <span className="text-foreground">.vercel.app</span>
@@ -47,7 +47,7 @@ export function Navbar() {
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition-all hover:bg-primary-light hover:shadow-[0_0_24px_rgba(59,130,246,0.4)]"
+            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition-all hover:bg-primary-light hover:shadow-[0_0_24px_rgba(59,130,246,0.4)] sm:inline-flex"
           >
             LinkedIn
           </Link>

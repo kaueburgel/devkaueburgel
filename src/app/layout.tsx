@@ -54,6 +54,9 @@ export default function RootLayout({
       <body className="antialiased">
         <div className="relative min-h-screen">
           <div className="pointer-events-none fixed inset-0 grid-bg opacity-30" />
+          <a href="#conteudo" className="sr-only fixed left-4 top-4 z-[60] rounded-md bg-primary px-4 py-2 font-semibold text-white focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-white">
+            Pular para o conteúdo
+          </a>
           {children}
         </div>
       </body>

@@ -1,14 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { profile } from "@/lib/profile";
-
-const navLinks = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#stacks", label: "Stacks" },
-  { href: "#projetos", label: "Projetos" },
-  { href: "#contato", label: "Contato" },
-];
+import { LanguageSwitcher, useLanguage } from "@/components/LanguageProvider";
 
 export function Navbar() {
+  const { language } = useLanguage();
+  const navLinks = language === "en"
+    ? [{ href: "#sobre", label: "About" }, { href: "#impacto", label: "Impact" }, { href: "#experiencia", label: "Experience" }, { href: "#stacks", label: "Skills" }, { href: "#projetos", label: "Projects" }, { href: "#contato", label: "Contact" }]
+    : [{ href: "#sobre", label: "Sobre" }, { href: "#impacto", label: "Impacto" }, { href: "#experiencia", label: "Experiência" }, { href: "#stacks", label: "Stacks" }, { href: "#projetos", label: "Projetos" }, { href: "#contato", label: "Contato" }];
   return (
     <header className="fixed top-0 z-50 w-full border-b border-border/60 glass">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -34,6 +34,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
+          <LanguageSwitcher />
           <Link
             href={profile.github}
             target="_blank"

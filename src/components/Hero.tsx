@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { highlights, profile } from "@/lib/profile";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function Hero() {
+  const { language } = useLanguage();
+  const isEnglish = language === "en";
   return (
     <section className="relative min-h-screen overflow-hidden pt-28 pb-20">
       <div className="glow-orb animate-pulse-glow -left-32 top-20 h-96 w-96 bg-primary/20" />
@@ -12,23 +17,23 @@ export function Hero() {
         <div className="order-2 space-y-8 lg:order-1">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wide text-primary-light uppercase">
             <span className="h-2 w-2 rounded-full bg-primary-light animate-pulse" />
-            Disponível para projetos de automação & IA
+            {isEnglish ? "Open to Software & AI Engineering opportunities" : "Aberto a oportunidades em Software & AI Engineering"}
           </div>
 
           <div className="space-y-4">
             <p className="font-mono text-sm tracking-[0.2em] text-primary-light uppercase">
               {profile.title}
             </p>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="gradient-text">{profile.name}</span>
+            <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              <span className="gradient-text">{profile.title}</span>
             </h1>
             <p className="max-w-xl text-lg text-muted leading-relaxed">
-              {profile.subtitle}
+              {isEnglish ? "Computer Engineer designing enterprise solutions with Python, AI, APIs and intelligent automation." : profile.subtitle}
             </p>
           </div>
 
           <p className="max-w-2xl text-base text-slate-300 leading-relaxed">
-            {profile.bio}
+            {isEnglish ? "Around 5 years developing enterprise automation, system integration, data and artificial intelligence solutions — from business discovery to production evolution." : profile.bio}
           </p>
 
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -38,7 +43,7 @@ export function Hero() {
                 className="flex items-start gap-3 rounded-xl border border-border/80 bg-surface/60 px-4 py-3 text-sm text-slate-300"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-light" />
-                {item}
+                {isEnglish ? ["Python, REST APIs, SQL, Git & Docker", "AI, OCR & intelligent automation", "System integration & data solutions", "Architecture, BPMN & process analysis"][highlights.indexOf(item)] : item}
               </li>
             ))}
           </ul>
@@ -48,13 +53,13 @@ export function Hero() {
               href="#projetos"
               className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary-light hover:shadow-[0_0_32px_rgba(59,130,246,0.45)]"
             >
-              Ver projetos no GitHub
+              {isEnglish ? "GitHub & portfolio" : "GitHub & portfólio"}
             </Link>
             <Link
               href="#contato"
               className="rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-all hover:border-primary/50 hover:text-primary-light"
             >
-              Entrar em contato
+              {isEnglish ? "Get in touch" : "Entrar em contato"}
             </Link>
           </div>
         </div>
@@ -66,7 +71,7 @@ export function Hero() {
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-primary/40 shadow-[0_0_60px_rgba(59,130,246,0.22)]">
               <Image
                 src="/profile-portrait.png"
-                alt={`${profile.name} — retrato profissional`}
+                alt={`${profile.name} — ${isEnglish ? "professional portrait" : "retrato profissional"}`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 90vw, 420px"
@@ -77,15 +82,15 @@ export function Hero() {
             </div>
 
             <div className="absolute -bottom-4 -left-4 z-10 animate-float rounded-2xl border border-border glass px-4 py-3 text-center shadow-xl sm:-left-6">
-              <p className="text-xs text-muted">Experiência</p>
+              <p className="text-xs text-muted">{isEnglish ? "Experience" : "Experiência"}</p>
               <p className="text-2xl font-bold text-primary-light">
                 {profile.experienceYears}
               </p>
-              <p className="text-xs text-slate-400">anos em tecnologia</p>
+              <p className="text-xs text-slate-400">{isEnglish ? "in technology" : "anos em tecnologia"}</p>
             </div>
 
             <div className="absolute -top-4 -right-4 z-10 max-w-[190px] animate-float rounded-2xl border border-border glass px-4 py-3 text-center shadow-xl [animation-delay:1s] sm:-right-6">
-              <p className="text-xs text-muted">Atual</p>
+              <p className="text-xs text-muted">{isEnglish ? "Current" : "Atual"}</p>
               <p className="text-sm font-semibold leading-snug text-foreground">
                 {profile.company}
               </p>

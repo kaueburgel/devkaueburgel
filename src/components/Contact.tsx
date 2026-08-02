@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { profile } from "@/lib/profile";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function EmailIcon() {
   return (
@@ -52,19 +55,20 @@ function WhatsAppIcon() {
 }
 
 export function Contact() {
+  const { language } = useLanguage();
+  const isEnglish = language === "en";
   return (
     <section id="contato" className="relative py-24">
       <div className="glow-orb left-1/2 top-0 h-64 w-64 -translate-x-1/2 bg-primary/15" />
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <p className="font-mono text-sm tracking-[0.2em] text-primary-light uppercase">
-          Contato
+          {isEnglish ? "Contact" : "Contato"}
         </p>
         <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-          Vamos automatizar o seu próximo desafio?
+          {isEnglish ? "Let’s build the next solution?" : "Vamos construir a próxima solução?"}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted">
-          Aberto a conversas sobre RPA, integrações, aplicações web, cloud AWS
-          e projetos com IA aplicada ao desenvolvimento.
+          {isEnglish ? "Open to conversations about Software Engineering, Backend Engineering, AI Engineering, system integrations and intelligent automation." : "Aberto a conversas sobre Software Engineering, Backend Engineering, AI Engineering, integrações de sistemas e automação inteligente."}
         </p>
 
         <div className="mx-auto mt-10 flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-4">

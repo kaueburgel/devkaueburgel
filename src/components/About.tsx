@@ -1,7 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import { education, profile } from "@/lib/profile";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function About() {
+  const { language } = useLanguage();
+  const isEnglish = language === "en";
   return (
     <section id="sobre" className="relative py-24">
       <div className="glow-orb -left-40 top-1/2 h-72 w-72 bg-primary/10" />
@@ -9,10 +14,10 @@ export function About() {
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <p className="font-mono text-sm tracking-[0.2em] text-primary-light uppercase">
-            Sobre mim
+            {isEnglish ? "About" : "Sobre mim"}
           </p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-            Da engenharia à hiperautomação
+            {isEnglish ? "End-to-end engineering for real problems" : "Engenharia de ponta a ponta para problemas reais"}
           </h2>
         </div>
 
@@ -23,7 +28,7 @@ export function About() {
             <div className="relative aspect-[2/3] w-full overflow-hidden rounded-3xl border border-border bg-[#0a0a0a] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
               <Image
                 src="/profile-full.png"
-                alt={`${profile.name} — foto profissional`}
+                alt={`${profile.name} — ${isEnglish ? "professional photo" : "foto profissional"}`}
                 fill
                 sizes="(max-width: 1024px) 90vw, 380px"
                 className="object-contain object-bottom"
@@ -38,31 +43,26 @@ export function About() {
           <div className="space-y-8">
             <div className="space-y-6 rounded-2xl border border-border bg-surface p-8">
               <p className="text-slate-300 leading-relaxed">
-                Atuo como{" "}
+                {isEnglish ? "I work as " : "Atuo como "}
                 <strong className="text-foreground">
                   Assessor de Desenvolvimento de Sistemas
                 </strong>{" "}
-                no{" "}
+                {isEnglish ? " at " : " no "}
                 <strong className="text-primary-light">Sicredi Sul SC</strong>,
-                liderando automações de ponta a ponta — desde o levantamento de
-                requisitos até a entrega em produção com versionamento no GitHub,
-                integrações via API e governança de processos BPMN.
+                {isEnglish ? " designing end-to-end enterprise solutions — from business discovery and process mapping to architecture, Python development, REST API integrations, SQL, and production evolution." : " projetando soluções corporativas de ponta a ponta — do entendimento do negócio e mapeamento de processos à arquitetura, desenvolvimento em Python, integrações por APIs REST, SQL e evolução em produção."}
               </p>
               <p className="text-slate-300 leading-relaxed">
-                Minha trajetória combina suporte técnico em ambientes críticos,
-                gestão de TI e desenvolvimento de software, o que me dá visão
-                completa do negócio e da operação. Hoje foco em unir RPA, dados e
-                inteligência artificial para criar soluções que escalam.
+                {isEnglish ? "My work combines analytical thinking and business insight: I investigate root causes, anticipate exceptions, risks and dependencies, and turn those scenarios into more reliable solutions. Automation is part of my background; the focus is software engineering applied to integrations, data and artificial intelligence." : "Meu trabalho combina raciocínio analítico e visão de negócio: investigo causas, antecipo exceções, riscos e dependências e transformo esses cenários em soluções mais confiáveis. Automação é parte da trajetória; o foco é engenharia de software aplicada a integrações, dados e inteligência artificial."}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">
-                  SCRUM & Agile
+                  Python & REST APIs
                 </span>
                 <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">
-                  Clean Code
+                  SQL & System Integration
                 </span>
                 <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">
-                  GitHub & CI/CD
+                  BPMN & Business Process
                 </span>
               </div>
             </div>

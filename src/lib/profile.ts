@@ -2,10 +2,10 @@ export const profile = {
   site: "devkaueburgel.vercel.app",
   siteUrl: "https://devkaueburgel.vercel.app",
   name: "Kauê Bürgel da Silva",
-  title: "Arquiteto de Hiperautomação",
+  title: "Senior Software Engineer | Python, AI & System Integration",
   subtitle:
-    "Potencializando negócios com Python, UiPath, Power Automate, IA & BPMN",
-  bio: "Desenvolvedor Sênior com mais de 10 anos de experiência, sendo os últimos 5 dedicados a RPA e integração de dados. Transformo complexidade em eficiência com automação inteligente, APIs e agentes de IA — do mapeamento de dores à entrega com metodologias ágeis e código limpo.",
+    "Engenheiro da Computação que projeta soluções corporativas com Python, IA, APIs e automação inteligente.",
+  bio: "Aproximadamente 5 anos desenvolvendo soluções corporativas de automação, integração de sistemas, dados e inteligência artificial — do entendimento do negócio à evolução em produção.",
   location: "Araranguá, SC — Brasil",
   email: "kaueburgel@outlook.com",
   phone: "(48) 9 9979-5919",
@@ -14,40 +14,33 @@ export const profile = {
   github: "https://github.com/kaueburgel",
   company: "Sicredi Sul SC",
   role: "Assessor de Desenvolvimento de Sistemas",
-  experienceYears: "10+",
+  experienceYears: "5 anos",
 } as const;
 
 export const stacks = [
   {
-    category: "Automação & RPA",
-    items: ["UiPath", "Power Automate", "BPMN", "n8n", "AutoIt"],
+    category: "Software & Backend",
+    items: ["Python", "REST APIs", "SQL", "Git", "Docker"],
   },
   {
-    category: "Desenvolvimento",
-    items: ["Python", "TypeScript", "Next.js", "React", "REST APIs"],
+    category: "AI & Intelligent Automation",
+    items: ["Generative AI", "Microsoft Copilot", "OCR", "UiPath", "Power Automate"],
   },
   {
-    category: "Dados & IA",
-    items: [
-      "Power BI",
-      "Databricks",
-      "Denodo",
-      "SQL",
-      "Agentes de IA",
-      "OCR",
-    ],
+    category: "Integration & Data",
+    items: ["System Integration", "APIs REST", "Databricks", "Denodo", "Power BI", "SharePoint"],
   },
   {
-    category: "Cloud & DevOps",
-    items: ["GitHub", "SharePoint", "OneDrive", "Power Platform", "AWS"],
+    category: "Architecture & Business",
+    items: ["Solution Architecture", "BPMN", "Requirements", "Process Mapping", "Business Rules"],
   },
 ] as const;
 
 export const highlights = [
-  "Senior RPA Developer — UiPath, Python & Power Automate",
-  "BPMN Developer — SeSuite & Fluid",
-  "Data Intelligence — Python, Power BI & APIs",
-  "IA Generativa — Copilot & Agentes de IA",
+  "Python, REST APIs, SQL, Git & Docker",
+  "AI, OCR & intelligent automation",
+  "System integration & data solutions",
+  "Architecture, BPMN & process analysis",
 ] as const;
 
 export const education = [

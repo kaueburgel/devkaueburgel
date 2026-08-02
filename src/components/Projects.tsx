@@ -1,16 +1,20 @@
-import Link from "next/link";
-import { getGitHubRepos, getLanguageColor } from "@/lib/github";
-import { profile } from "@/lib/profile";
+"use client";
 
-function formatDate(dateString: string) {
-  return new Intl.DateTimeFormat("pt-BR", {
+import Link from "next/link";
+import { getLanguageColor, type GitHubRepo } from "@/lib/github";
+import { profile } from "@/lib/profile";
+import { useLanguage } from "@/components/LanguageProvider";
+
+function formatDate(dateString: string, language: "pt" | "en") {
+  return new Intl.DateTimeFormat(language === "en" ? "en-US" : "pt-BR", {
     month: "short",
     year: "numeric",
   }).format(new Date(dateString));
 }
 
-export async function Projects() {
-  const repos = await getGitHubRepos();
+export function Projects({ repos }: { repos: GitHubRepo[] }) {
+  const { language } = useLanguage();
+  const isEnglish = language === "en";
 
   return (
     <section id="projetos" className="relative py-24">
@@ -18,14 +22,13 @@ export async function Projects() {
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-sm tracking-[0.2em] text-primary-light uppercase">
-              Portfólio
+              {isEnglish ? "Portfolio" : "Portfólio"}
             </p>
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-              Projetos no GitHub
+              {isEnglish ? "GitHub projects" : "Projetos no GitHub"}
             </h2>
             <p className="mt-4 max-w-xl text-muted">
-              Repositórios atualizados automaticamente via API do GitHub —
-              automações, análise de dados e aplicações web.
+              {isEnglish ? "Repositories automatically updated through the GitHub API — automation, data analysis and web applications." : "Repositórios atualizados automaticamente via API do GitHub — automações, análise de dados e aplicações web."}
             </p>
           </div>
           <Link
@@ -63,7 +66,7 @@ export async function Projects() {
               </div>
 
               <p className="mb-6 flex-1 text-sm text-slate-400 leading-relaxed">
-                {repo.description ?? "Projeto em desenvolvimento."}
+                {repo.description ?? (isEnglish ? "Project in development." : "Projeto em desenvolvimento.")}
               </p>
 
               {repo.topics.length > 0 && (
@@ -84,7 +87,7 @@ export async function Projects() {
                   <span>★ {repo.stargazers_count}</span>
                   <span>⑂ {repo.forks_count}</span>
                 </div>
-                <span>Atualizado {formatDate(repo.updated_at)}</span>
+                <span>{isEnglish ? "Updated" : "Atualizado"} {formatDate(repo.updated_at, language)}</span>
               </div>
 
               <Link
@@ -93,7 +96,7 @@ export async function Projects() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary-light transition-colors hover:text-foreground"
               >
-                Ver repositório
+                {isEnglish ? "View repository" : "Ver repositório"}
                 <span aria-hidden>→</span>
               </Link>
             </article>

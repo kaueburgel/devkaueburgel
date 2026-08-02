@@ -1,32 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Navbar } from "@/components/Navbar";
 import { profile } from "@/lib/profile";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.title}`,
-  description: profile.bio,
+  description:
+    "Senior Software Engineer e AI Engineer: soluções corporativas com Python, Backend, Generative AI, REST APIs, System Integration, SQL, Docker e Intelligent Automation.",
   keywords: [
-    "RPA",
-    "UiPath",
-    "Power Automate",
+    "Software Engineer",
+    "AI Engineer",
     "Python",
-    "Automação",
-    "IA",
-    "BPMN",
-    "Hiperautomação",
+    "Backend",
+    "Generative AI",
+    "REST APIs",
+    "System Integration",
+    "SQL",
+    "Docker",
+    "Solution Architecture",
+    "Intelligent Automation",
   ],
   authors: [{ name: profile.name }],
   manifest: "/site.webmanifest",
@@ -44,7 +35,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${profile.name} | ${profile.title}`,
-    description: profile.subtitle,
+    description:
+      "Soluções corporativas com Python, IA, APIs, integração de sistemas e automação inteligente.",
     type: "website",
     locale: "pt_BR",
     url: profile.siteUrl,
@@ -59,14 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <div className="relative min-h-screen">
           <div className="pointer-events-none fixed inset-0 grid-bg opacity-30" />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          {children}
         </div>
       </body>
     </html>

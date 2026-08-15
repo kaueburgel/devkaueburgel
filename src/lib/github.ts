@@ -9,9 +9,16 @@ export type GitHubRepo = {
   stargazers_count: number;
   forks_count: number;
   updated_at: string;
+  fork: boolean;
+  archived: boolean;
 };
 
 const GITHUB_USERNAME = process.env.GITHUB_USERNAME ?? "kaueburgel";
+const featuredRepositories = new Set([
+  "devkaueburgel",
+  "n8n-bot-clima",
+  "py-clear-bank",
+]);
 
 const repoOverrides: Record<
   string,
@@ -46,10 +53,10 @@ export async function getGitHubRepos(): Promise<GitHubRepo[]> {
     }
 
     const response = await fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=12&type=owner`,
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100&type=owner`,
       {
         headers,
-        next: { revalidate: 3600 },
+        cache: "no-store",
       },
     );
 
@@ -60,7 +67,12 @@ export async function getGitHubRepos(): Promise<GitHubRepo[]> {
     const repos: GitHubRepo[] = await response.json();
 
     return repos
-      .filter((repo) => !repo.name.includes("drasamandatorquato"))
+      .filter(
+        (repo) =>
+          featuredRepositories.has(repo.name) &&
+          !repo.fork &&
+          !repo.archived,
+      )
       .map((repo) => ({
         ...repo,
         description:
@@ -89,6 +101,8 @@ function getFallbackRepos(): GitHubRepo[] {
       stargazers_count: 0,
       forks_count: 0,
       updated_at: new Date().toISOString(),
+      fork: false,
+      archived: false,
     },
     {
       id: 2,
@@ -101,6 +115,8 @@ function getFallbackRepos(): GitHubRepo[] {
       stargazers_count: 0,
       forks_count: 0,
       updated_at: new Date().toISOString(),
+      fork: false,
+      archived: false,
     },
     {
       id: 3,
@@ -113,6 +129,8 @@ function getFallbackRepos(): GitHubRepo[] {
       stargazers_count: 0,
       forks_count: 0,
       updated_at: new Date().toISOString(),
+      fork: false,
+      archived: false,
     },
   ];
 }
